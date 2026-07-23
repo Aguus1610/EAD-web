@@ -14,11 +14,16 @@ interface Props {
 const { heading, text, cta, secondaryCta } = Astro.props
 ---
 
-<section class="bg-navy-900 py-section-sm sm:py-section">
-  <Container narrow class="text-center">
-    <h2 class="text-3xl font-bold leading-tight text-white sm:text-4xl">{heading}</h2>
-    <p class="mx-auto mt-4 max-w-xl text-lg text-gray-300">{text}</p>
-    <div class="mt-8 flex flex-wrap justify-center gap-4">
+<section class="dark-technical-grid relative overflow-hidden border-t border-steel-500/30 py-section-sm sm:py-section">
+  <div class="absolute inset-y-0 right-0 w-1/3 min-w-72 bg-gold-300/10 [clip-path:polygon(22%_0,100%_0,100%_100%,0_100%)]" aria-hidden="true"></div>
+  <Container>
+    <div class="relative grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
+      <div>
+        <p class="technical-label text-gold-300">Próximo paso</p>
+        <h2 class="text-balance mt-3 text-4xl font-bold leading-tight text-white sm:text-5xl">{heading}</h2>
+        <p class="mt-4 max-w-2xl text-lg text-gray-200">{text}</p>
+      </div>
+      <div class="flex flex-wrap gap-4 lg:max-w-sm lg:justify-end">
       <ButtonLink href={cta.href} variant="primary">
         {cta.label}
       </ButtonLink>
@@ -30,11 +35,12 @@ const { heading, text, cta, secondaryCta } = Astro.props
       {siteConfig.phone && (
         <a
           href={telUrl(siteConfig.phone)}
-          class="inline-flex items-center justify-center gap-2 rounded-md border-2 border-white px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-navy-900"
+          class="cut-corner inline-flex items-center justify-center gap-2 border-2 border-steel-300 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-white hover:bg-white hover:text-navy-900"
         >
           Llamar ahora
         </a>
       )}
+      </div>
     </div>
   </Container>
 </section>

@@ -13,20 +13,22 @@ interface Props {
 const { crumbs } = Astro.props
 ---
 
-<nav aria-label="Migas de pan" class="mx-auto max-w-(--content-max) px-4 pt-4 sm:px-6 lg:px-8">
-  <ol class="flex flex-wrap items-center gap-1 text-sm text-gray-500">
-    <li>
-      <a href={withBase('/')} class="hover:text-navy-800 transition-colors">Inicio</a>
-    </li>
-    {crumbs.map((crumb) => (
-      <li class="flex items-center gap-1">
-        <span class="text-gray-300">/</span>
-        {crumb.href ? (
-          <a href={withBase(crumb.href)} class="hover:text-navy-800 transition-colors">{crumb.label}</a>
-        ) : (
-          <span class="text-navy-800 font-medium" aria-current="page">{crumb.label}</span>
-        )}
+<div class="border-b border-white/5 bg-navy-900">
+  <nav aria-label="Migas de pan" class="mx-auto max-w-(--content-max) px-4 py-3 sm:px-6 lg:px-8">
+    <ol class="flex flex-wrap items-center gap-1 text-sm text-steel-300">
+      <li>
+        <a href={withBase('/')} class="transition-colors hover:text-white">Inicio</a>
       </li>
-    ))}
-  </ol>
-</nav>
+      {crumbs.map((crumb) => (
+        <li class="flex items-center gap-1">
+          <span class="text-steel-500">/</span>
+          {crumb.href ? (
+            <a href={withBase(crumb.href)} class="transition-colors hover:text-white">{crumb.label}</a>
+          ) : (
+            <span class="font-medium text-white" aria-current="page">{crumb.label}</span>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+</div>

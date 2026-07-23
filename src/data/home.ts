@@ -13,7 +13,7 @@ export interface HomeContent {
   }
   services: {
     heading: string
-    items: { title: string; summary: string; href: string }[]
+    items: { title: string; summary: string; href: string; icon: 'repair' | 'installation' | 'maintenance' | 'parts' }[]
   }
   brands: {
     heading: string
@@ -47,10 +47,11 @@ export const homeContent: HomeContent = {
   },
   services: {
     heading: 'Servicios especializados',
-    items: serviceEntries.map(({ title, summary, slug }) => ({
+    items: serviceEntries.map(({ title, summary, slug, icon }) => ({
       title,
       summary,
       href: `/servicios/${slug}`,
+      icon,
     })),
   },
   brands: {

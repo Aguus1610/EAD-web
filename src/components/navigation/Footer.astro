@@ -7,8 +7,9 @@ import SocialLinks from './SocialLinks.astro'
 import { withBase } from '../../lib/url'
 ---
 
-<footer class="border-t border-gray-800 bg-navy-900">
-  <div class="mx-auto max-w-(--content-max) px-4 py-12 sm:px-6 lg:px-8">
+<footer class="dark-technical-grid relative overflow-hidden border-t border-steel-500/30 bg-navy-950">
+  <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-steel-500 via-gold-300 to-steel-500" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-(--content-max) px-4 py-12 sm:px-6 lg:px-8">
     <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       <div>
         <BrandLogo brand="ead" variant="light" loading="lazy" />

@@ -1,5 +1,6 @@
 export interface ServiceEntry {
   slug: string
+  icon: 'repair' | 'installation' | 'maintenance' | 'parts'
   title: string
   summary: string
   description: string[]
@@ -10,6 +11,7 @@ export interface ServiceEntry {
 export const services: ServiceEntry[] = [
   {
     slug: 'reparacion-integral',
+    icon: 'repair',
     title: 'Reparación integral',
     summary:
       'Diagnóstico y reparación de sistemas y equipos oleohidráulicos según la necesidad de cada caso.',
@@ -26,6 +28,7 @@ export const services: ServiceEntry[] = [
   },
   {
     slug: 'instalaciones',
+    icon: 'installation',
     title: 'Instalaciones',
     summary:
       'Instalación e integración de equipos oleohidráulicos sobre vehículos, sujetas a evaluación técnica.',
@@ -42,6 +45,7 @@ export const services: ServiceEntry[] = [
   },
   {
     slug: 'mantenimiento',
+    icon: 'maintenance',
     title: 'Mantenimiento y diagnóstico',
     summary:
       'Diagnóstico y mantenimiento preventivo o correctivo de sistemas oleohidráulicos.',
@@ -58,6 +62,7 @@ export const services: ServiceEntry[] = [
   },
   {
     slug: 'repuestos',
+    icon: 'parts',
     title: 'Repuestos e implementos',
     summary:
       'Provisión de repuestos originales Hidro-Grubert y Palfinger, componentes hidráulicos e implementos bajo consulta.',

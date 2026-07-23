@@ -10,20 +10,22 @@ interface Props {
 const { heading, steps } = Astro.props
 ---
 
-<section class="bg-white py-16 sm:py-24">
+<section class="dark-technical-grid border-y border-steel-500/30 py-16 sm:py-24">
   <Container>
-    <SectionHeading>{heading}</SectionHeading>
+    <p class="technical-label text-gold-300">Proceso de trabajo</p>
+    <SectionHeading light class="mt-3">{heading}</SectionHeading>
 
-    <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <ol class="relative mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((step, i) => (
-        <div class="relative rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-steel-500 text-lg font-bold text-white" aria-hidden="true">
-            {i + 1}
+        <li class="relative overflow-hidden rounded-xl border border-white/15 bg-navy-800/85 p-6 shadow-xl">
+          <span class="technical-label text-gold-300">
+            Etapa {String(i + 1).padStart(2, '0')}
           </span>
-          <h3 class="mt-4 text-lg font-semibold text-navy-900">{step.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-gray-600">{step.description}</p>
-        </div>
+          <div class="my-5 h-px bg-gradient-to-r from-gold-300 via-steel-400 to-transparent" aria-hidden="true"></div>
+          <h3 class="text-xl font-bold text-white">{step.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-300">{step.description}</p>
+        </li>
       ))}
-    </div>
+    </ol>
   </Container>
 </section>

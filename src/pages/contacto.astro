@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
-import Container from '../components/ui/Container.astro'
-import SectionHeading from '../components/ui/SectionHeading.astro'
+import PageHero from '../components/sections/PageHero.astro'
 import ContactInfo from '../components/sections/ContactInfo.astro'
 import QuoteForm from '../components/sections/QuoteForm.astro'
 
@@ -17,14 +16,12 @@ const metaDescription =
     { label: 'Contacto' },
   ]}
 >
-  <section class="bg-white py-16 sm:py-24">
-    <Container narrow>
-      <SectionHeading tag="h1">Contacto y presupuesto</SectionHeading>
-      <p class="mt-4 text-lg text-gray-600">
-        Estamos en Colonia Barón, La Pampa. Puede consultarnos por el canal que prefiera.
-      </p>
-    </Container>
-  </section>
+  <PageHero
+    eyebrow="Contacto"
+    title="Contacto y presupuesto"
+    description="Estamos en Colonia Barón, La Pampa. Puede consultarnos por el canal que prefiera."
+    visual="contact"
+  />
 
   <ContactInfo showHeading={false} />
 
