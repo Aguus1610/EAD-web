@@ -1,0 +1,17 @@
+---
+import Container from '../ui/Container.astro'
+
+interface Props {
+  text: string
+}
+
+const { text } = Astro.props
+---
+
+<section class="border-b border-gray-100 bg-gray-50 py-8">
+  <Container narrow>
+    <p class="text-center text-base leading-relaxed text-gray-700 sm:text-lg">
+      {text}
+    </p>
+  </Container>
+</section>

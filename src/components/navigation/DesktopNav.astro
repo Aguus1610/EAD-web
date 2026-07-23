@@ -1,0 +1,36 @@
+---
+import { mainNav } from '../../data/navigation'
+import { withBase } from '../../lib/url'
+
+interface Props {
+  currentPath?: string
+}
+
+const { currentPath = '/' } = Astro.props
+
+function isActive(linkHref: string): boolean {
+  if (linkHref === '/') return currentPath === '/'
+  return currentPath.startsWith(linkHref)
+}
+---
+
+<nav aria-label="Principal" class="hidden md:block">
+  <ul class="flex items-center gap-1">
+    {mainNav.map((link) => (
+      <li>
+        <a
+          href={withBase(link.href)}
+          class={`rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-500
+            ${isActive(link.href)
+              ? 'bg-navy-100 text-navy-900 underline underline-offset-4'
+              : 'text-gray-600 hover:bg-gray-100 hover:text-navy-800'
+            }
+          `}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

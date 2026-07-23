@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Container from '../components/ui/Container.astro'
+import SectionHeading from '../components/ui/SectionHeading.astro'
+import ButtonLink from '../components/ui/ButtonLink.astro'
+import BrandCard from '../components/sections/BrandCard.astro'
+import ProductCategoryCard from '../components/sections/ProductCategoryCard.astro'
+import { brands } from '../data/brands'
+import { productCategories } from '../data/productCategories'
+import { siteConfig } from '../data/site'
+---
+
+<BaseLayout
+  title="Productos"
+  description="Repuestos originales Hidro-Grubert y Palfinger, componentes hidráulicos e implementos. Disponibilidad bajo consulta en Colonia Barón, La Pampa."
+  currentPath="/productos"
+  crumbs={[
+    { label: 'Productos' },
+  ]}
+>
+  <section class="bg-white py-16 sm:py-24">
+    <Container>
+      <SectionHeading tag="h1">Productos y marcas</SectionHeading>
+      <p class="mt-4 max-w-2xl text-lg text-gray-600">
+        Comercializamos repuestos originales de las marcas representadas y componentes hidráulicos.
+        Toda disponibilidad, compatibilidad y plazo se confirman bajo consulta.
+      </p>
+    </Container>
+  </section>
+
+  <section class="bg-gray-50 py-16">
+    <Container>
+      <SectionHeading>Representaciones oficiales</SectionHeading>
+      <p class="mt-4 text-gray-600">{siteConfig.commercialRelationshipText}</p>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2">
+        {brands.map((b) => (
+          <BrandCard
+            brandId={b.id}
+            name={b.name}
+            description={b.description}
+            href={`/contacto?tipo=Repuesto%20o%20componente&marca=${encodeURIComponent(b.name)}`}
+          />
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="bg-white py-16 sm:py-24">
+    <Container>
+      <SectionHeading>Categorías de productos</SectionHeading>
+      <p class="mt-4 text-sm text-gray-500">
+        La disponibilidad de cada producto se confirma al momento de la consulta.
+        No comercializamos en línea; trabajamos con presupuesto personalizado.
+      </p>
+
+      <div class="mt-10 grid gap-6 sm:grid-cols-2">
+        {productCategories.map((cat) => (
+          <ProductCategoryCard
+            title={cat.title}
+            summary={cat.summary}
+            examples={cat.examples}
+            href={`/contacto?tipo=Repuesto%20o%20componente&equipo=${encodeURIComponent(cat.title)}`}
+          />
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="bg-navy-900 py-16">
+    <Container class="text-center">
+      <h2 class="text-3xl font-bold text-white">¿Necesita un repuesto o componente?</h2>
+      <p class="mx-auto mt-4 max-w-xl text-gray-300">
+        Indíquenos marca, modelo y pieza buscada para consultar compatibilidad y disponibilidad.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <ButtonLink href="/contacto" variant="primary" class="border-white bg-white text-navy-900 hover:bg-gray-100">
+          Consultar disponibilidad
+        </ButtonLink>
+        <ButtonLink href="/servicios" variant="secondary" class="border-white text-white hover:bg-white hover:text-navy-900">
+          Ver servicios
+        </ButtonLink>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

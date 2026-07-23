@@ -1,0 +1,51 @@
+---
+import Container from '../ui/Container.astro'
+import SectionHeading from '../ui/SectionHeading.astro'
+import { siteConfig } from '../../data/site'
+import { telUrl } from '../../lib/contact'
+
+interface Props {
+  heading: string
+  paragraphs: string[]
+}
+
+const { heading, paragraphs } = Astro.props
+---
+
+<section class="bg-white py-16 sm:py-24">
+  <Container>
+    <SectionHeading>{heading}</SectionHeading>
+
+    <div class="mt-10 grid gap-8 sm:grid-cols-2">
+      <div>
+        {paragraphs.map((p) => (
+          <p class="mt-4 text-lg leading-relaxed text-gray-700 first:mt-0">{p}</p>
+        ))}
+      </div>
+
+      <div class="rounded-xl border border-gray-200 bg-gray-50 p-6">
+        <dl class="space-y-4 text-sm">
+          <div>
+            <dt class="font-semibold text-navy-900">Dirección</dt>
+            <dd class="mt-1 text-gray-600">{siteConfig.address}, {siteConfig.locality}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-navy-900">Provincia</dt>
+            <dd class="mt-1 text-gray-600">{siteConfig.province}, {siteConfig.country}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-navy-900">Horario</dt>
+            <dd class="mt-1 text-gray-600">{siteConfig.hours}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-navy-900">Teléfonos</dt>
+            <dd class="mt-1 space-y-1">
+              <a href={telUrl(siteConfig.phone)} class="block text-gray-600 underline hover:text-steel-500">{siteConfig.phone}</a>
+              <a href={telUrl(siteConfig.phoneSecondary)} class="block text-gray-600 underline hover:text-steel-500">{siteConfig.phoneSecondary}</a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Container from '../../components/ui/Container.astro'
+import ButtonLink from '../../components/ui/ButtonLink.astro'
+import { services, type ServiceEntry } from '../../data/services'
+import { serviceJsonLd } from '../../lib/seo'
+
+export function getStaticPaths() {
+  return services.map((s) => ({
+    params: { slug: s.slug },
+    props: { service: s },
+  }))
+}
+
+interface Props {
+  service: ServiceEntry
+}
+
+const { service } = Astro.props
+---
+
+<BaseLayout
+  title={service.title}
+  description={service.summary}
+  currentPath={`/servicios/${service.slug}`}
+  jsonLd={serviceJsonLd(service)}
+  crumbs={[
+    { label: 'Servicios', href: '/servicios' },
+    { label: service.title },
+  ]}
+>
+  <section class="bg-white py-16 sm:py-24">
+    <Container narrow>
+      <h1 class="text-4xl font-bold leading-tight text-navy-900 sm:text-5xl">{service.title}</h1>
+
+      {service.description.map((p) => (
+        <p class="mt-4 text-lg leading-relaxed text-gray-700 first:mt-6">{p}</p>
+      ))}
+
+      <h2 class="mt-10 text-2xl font-semibold text-navy-900">Alcance del servicio</h2>
+      <ul class="mt-4 space-y-2">
+        {service.scope.map((item) => (
+          <li class="flex items-start gap-3 text-gray-700">
+            <svg class="mt-1 h-5 w-5 shrink-0 text-steel-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-10">
+        <ButtonLink href={service.cta.href}>{service.cta.label}</ButtonLink>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

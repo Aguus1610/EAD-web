@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Container from '../../components/ui/Container.astro'
+import ButtonLink from '../../components/ui/ButtonLink.astro'
+import ProjectGallery from '../../components/sections/ProjectGallery.astro'
+import RelatedServices from '../../components/sections/RelatedServices.astro'
+import { getCollection, type CollectionEntry } from 'astro:content'
+
+export async function getStaticPaths() {
+  const allProjects = await getCollection('projects')
+  const approved = allProjects.filter((p) => p.data.publicationApproved)
+  return approved.map((p) => ({
+    params: { slug: p.id },
+    props: { project: p },
+  }))
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>
+}
+
+const { project } = Astro.props
+const { data } = project
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.summary}
+  currentPath={`/trabajos/${project.id}`}
+  crumbs={[
+    { label: 'Trabajos', href: '/trabajos' },
+    { label: data.title },
+  ]}
+>
+  <section class="bg-white py-16 sm:py-24">
+    <Container narrow>
+      <span class="text-sm font-semibold uppercase tracking-wider text-steel-500">{data.category}</span>
+      <h1 class="mt-2 text-4xl font-bold leading-tight text-navy-900 sm:text-5xl">{data.title}</h1>
+      <p class="mt-4 text-lg leading-relaxed text-gray-600">{data.summary}</p>
+      <dl class="mt-8 rounded-lg bg-gray-50 p-5">
+        <dt class="text-sm font-semibold text-gray-500">Equipo</dt>
+        <dd class="mt-1 text-gray-800">{data.equipment}</dd>
+      </dl>
+
+      <h2 class="mt-10 text-2xl font-semibold text-navy-900">Problema</h2>
+      <p class="mt-3 text-base leading-relaxed text-gray-700">{data.problem}</p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-navy-900">Intervención</h2>
+      <p class="mt-3 text-base leading-relaxed text-gray-700">{data.intervention}</p>
+
+      <h2 class="mt-8 text-2xl font-semibold text-navy-900">Resultado</h2>
+      <p class="mt-3 text-base leading-relaxed text-gray-700">{data.result}</p>
+
+      <ProjectGallery images={data.images} />
+      <RelatedServices slugs={data.relatedServices} />
+
+      <div class="mt-10">
+        <ButtonLink href={`/contacto?tipo=Otra%20consulta&proyecto=${encodeURIComponent(data.title)}`}>Consultar sobre este trabajo</ButtonLink>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

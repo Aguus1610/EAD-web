@@ -1,0 +1,32 @@
+---
+import { withBase } from '../../lib/url'
+
+interface Crumb {
+  label: string
+  href?: string
+}
+
+interface Props {
+  crumbs: Crumb[]
+}
+
+const { crumbs } = Astro.props
+---
+
+<nav aria-label="Migas de pan" class="mx-auto max-w-(--content-max) px-4 pt-4 sm:px-6 lg:px-8">
+  <ol class="flex flex-wrap items-center gap-1 text-sm text-gray-500">
+    <li>
+      <a href={withBase('/')} class="hover:text-navy-800 transition-colors">Inicio</a>
+    </li>
+    {crumbs.map((crumb) => (
+      <li class="flex items-center gap-1">
+        <span class="text-gray-300">/</span>
+        {crumb.href ? (
+          <a href={withBase(crumb.href)} class="hover:text-navy-800 transition-colors">{crumb.label}</a>
+        ) : (
+          <span class="text-navy-800 font-medium" aria-current="page">{crumb.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

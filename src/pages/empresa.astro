@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import AboutIntro from '../components/sections/AboutIntro.astro'
+import ExperienceHighlights from '../components/sections/ExperienceHighlights.astro'
+import WorkProcess from '../components/sections/WorkProcess.astro'
+import WorkshopGallery from '../components/sections/WorkshopGallery.astro'
+import LocationContext from '../components/sections/LocationContext.astro'
+import FinalCta from '../components/sections/FinalCta.astro'
+import { aboutContent } from '../data/about'
+
+const { intro, experience, process, gallery, location, finalCta } = aboutContent
+---
+
+<BaseLayout
+  title="Empresa"
+  description="Conocé EAD Oleohidráulica, taller especializado en Colonia Barón, La Pampa. Experiencia en reparación, instalación y mantenimiento de sistemas oleohidráulicos."
+  currentPath="/empresa"
+  crumbs={[
+    { label: 'Empresa' },
+  ]}
+>
+  <AboutIntro title={intro.title} paragraphs={intro.paragraphs} />
+
+  <ExperienceHighlights
+    heading={experience.heading}
+    years={experience.years}
+    yearsLabel={experience.yearsLabel}
+    highlights={experience.highlights}
+  />
+
+  <WorkProcess heading={process.heading} steps={process.steps} />
+
+  <WorkshopGallery heading={gallery.heading} emptyMessage={gallery.emptyMessage} />
+
+  <LocationContext heading={location.heading} paragraphs={location.paragraphs} />
+
+  <FinalCta heading={finalCta.heading} text={finalCta.text} cta={finalCta.cta} secondaryCta={finalCta.secondaryCta} />
+</BaseLayout>

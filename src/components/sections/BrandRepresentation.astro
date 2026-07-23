@@ -1,0 +1,38 @@
+---
+import Container from '../ui/Container.astro'
+import SectionHeading from '../ui/SectionHeading.astro'
+import BrandLogo from '../ui/BrandLogo.astro'
+import { siteConfig } from '../../data/site'
+import { withBase } from '../../lib/url'
+
+interface Props {
+  heading: string
+  note: string
+}
+
+const { heading, note } = Astro.props
+---
+
+<section class="border-t border-gray-100 bg-gray-50 py-section-sm sm:py-section">
+  <Container narrow>
+    <SectionHeading>{heading}</SectionHeading>
+    <p class="mt-4 text-gray-600">{siteConfig.commercialRelationshipText}</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-10">
+      <a
+        href={withBase('/productos')}
+        class="flex items-center justify-center rounded-lg border border-gray-200 bg-white px-8 py-6 transition-shadow hover:shadow-md"
+        aria-label="Ver repuestos Hidro-Grubert"
+      >
+        <BrandLogo brand="hidro-grubert" class="h-14" loading="lazy" />
+      </a>
+      <a
+        href={withBase('/productos')}
+        class="flex items-center justify-center rounded-lg border border-gray-200 bg-white px-8 py-6 transition-shadow hover:shadow-md"
+        aria-label="Ver repuestos Palfinger"
+      >
+        <BrandLogo brand="palfinger" class="h-14" loading="lazy" />
+      </a>
+    </div>
+    <p class="mt-6 text-center text-sm text-gray-500">{note}</p>
+  </Container>
+</section>
