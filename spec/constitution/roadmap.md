@@ -10,10 +10,7 @@
 6. **006 · Productos y marcas representadas** — relación oficial y categorías centralizadas, consultas contextuales, logos originales y validación responsive con Playwright.
 8. **008 · Contacto y solicitud de presupuesto** — canales confirmados, ubicación externa, formulario accesible, validación tipada, mensaje de WhatsApp, copia y alternativas sin persistencia.
 9. **009 · SEO local y contenido compartible** — GitHub Pages bajo `/EAD-web`, canonical, Open Graph, Twitter Cards, JSON-LD, sitemap, robots, 404 y pruebas de unicidad y rutas.
-
-## En validación
-
-10. **010 · Calidad, despliegue y medición** — CI/CD, suite completa, accesibilidad, presupuestos, validación de lanzamiento, política sin analítica y rollback implementados. Pendiente de publicación y verificación post-despliegue.
+10. **010 · Calidad, despliegue y medición** — CI/CD, suite completa, accesibilidad, presupuestos, validación de lanzamiento, política sin analítica, rollback y despliegue verificado en GitHub Pages.
 
 ## Bloqueado
 

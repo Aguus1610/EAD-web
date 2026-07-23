@@ -1,6 +1,6 @@
 # 010 · Calidad, despliegue y medición
 
-**Estado:** implementada; pendiente de publicación y verificación post-despliegue
+**Estado:** implementada
 
 ## Qué hace
 

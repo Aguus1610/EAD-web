@@ -21,6 +21,9 @@
 3. Revisar `sitemap.xml`, `robots.txt`, canonical y 404.
 4. Confirmar que los assets carguen bajo `/EAD-web/`.
 
+Última verificación: 23 de julio de 2026. Workflow, HTTPS, inicio, contacto, sitemap y robots
+respondieron correctamente en `https://aguus1610.github.io/EAD-web/`.
+
 GitHub Pages gestiona HTTPS y cache CDN. No permite configurar headers HTTP personalizados; cualquier
 requisito futuro de headers deberá evaluarse antes de cambiar de plataforma.
 

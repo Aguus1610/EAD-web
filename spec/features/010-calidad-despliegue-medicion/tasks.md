@@ -6,13 +6,13 @@
 - [x] Optimizar imágenes, fuentes y JavaScript según auditorías.
 - [x] Crear workflow de CI con instalación reproducible.
 - [x] Implementar validación automática de requisitos de lanzamiento.
-- [ ] Habilitar GitHub Pages, publicar y verificar HTTPS y cache CDN.
+- [x] Habilitar GitHub Pages, publicar y verificar HTTPS y cache CDN.
 - [x] Mantener analítica deshabilitada y documentar el fundamento de privacidad.
 - [x] No implementar eventos de conversión mientras la analítica esté deshabilitada.
-- [ ] Ejecutar checklist y prueba posterior sobre la URL publicada.
+- [x] Ejecutar checklist y prueba posterior sobre la URL publicada.
 - [x] Documentar rollback y recuperación.
-- [ ] Validar los criterios dependientes del despliegue real.
-- [ ] Mover la feature a "Hecho" en `../../constitution/roadmap.md`.
+- [x] Validar los criterios dependientes del despliegue real.
+- [x] Mover la feature a "Hecho" en `../../constitution/roadmap.md`.
 
 ## Mantenimiento (checklist recurrente)
 
