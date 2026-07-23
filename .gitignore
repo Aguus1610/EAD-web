@@ -28,6 +28,17 @@ blob-report/
 .cursor/
 skills-lock.json
 
+# old site artifacts — block legacy source files at repo root
+/*.html
+/*.css
+/*.js
+/*.jpg
+/*.jpeg
+/*.webp
+/*.png
+/CHECKLIST_EMAILJS.md
+/CONFIGURACION_EMAIL.md
+
 # macOS-specific files
 .DS_Store
 

@@ -13,19 +13,19 @@ interface Props {
 const { title, subtitle, ctaPrimary, ctaSecondary } = Astro.props
 ---
 
-<section class="dark-technical-grid relative overflow-hidden border-b border-steel-500/30 py-16 sm:py-24 lg:py-28">
+<section class="dark-technical-grid relative overflow-hidden border-b border-steel-500/30 py-16 sm:py-24">
   <div class="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-gold-300 via-gold-500 to-steel-500" aria-hidden="true"></div>
   <Container>
-    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(24rem,0.95fr)] lg:gap-16">
+    <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)] lg:gap-16">
       <div class="relative z-10">
         <p class="technical-label text-gold-300">Oleohidráulica · Colonia Barón</p>
-        <h1 class="text-balance mt-4 text-5xl font-bold leading-[0.96] text-white sm:text-6xl lg:text-7xl">
+        <h1 class="text-balance mt-4 text-5xl font-bold leading-[0.98] text-white sm:text-6xl lg:text-7xl">
           {title}
         </h1>
         <p class="mt-6 max-w-2xl border-l border-steel-400/60 pl-5 text-lg leading-relaxed text-gray-200 sm:text-xl">
           {subtitle}
         </p>
-        <div class="mt-8 flex flex-wrap gap-4">
+        <div class="mt-7 flex flex-wrap gap-4">
           <ButtonLink href={ctaPrimary.href} variant="primary">
             {ctaPrimary.label}
           </ButtonLink>
